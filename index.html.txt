@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رسالة خاصة ❤️</title>
+</head>
+<body style="font-family:Arial;text-align:center;padding:30px;">
+
+<h3>١- لأننا ملكعين فما راح يفتح معك الرابط لين تجاوبين صح و ببدأ بسؤال سهل، مين شطورة يوسف؟</h3>
+<input type="text" id="q1">
+
+<br><br>
+
+<h3>٢- نصعبها شوي، مين رجّالك و تاج رأسك والي بتسامحينه بعد شوي؟</h3>
+<input type="text" id="q2">
+
+<br><br>
+
+<h3>٣- وش الشهر الي صرنا نتكلم فيه بالانستا لاول مره؟</h3>
+<input type="text" id="q3">
+
+<br><br>
+
+<button onclick="check()">إرسال</button>
+
+<p id="error" style="color:red;"></p>
+
+<div id="video" style="display:none;margin-top:20px;">
+  <iframe
+    src="https://drive.google.com/file/d/1gtCMk_qEs0kzYAHgNZiBdB_T8F1nG52h/preview"
+    width="700"
+    height="450"
+    allow="autoplay">
+  </iframe>
+</div>
+
+<script>
+function check() {
+
+    const q1 = document.getElementById("q1").value.trim().toLowerCase();
+    const q2 = document.getElementById("q2").value.trim().toLowerCase();
+    const q3 = document.getElementById("q3").value.trim().toLowerCase();
+
+    const answer1 =
+        q1 === "انا" ||
+        q1 === "أنا" ||
+        q1 === "اناا" ||
+        q1 === "أناا" ||
+        q1 === "انااا" ||
+        q1 === "أنااا" ||
+        q1 === "اموله" ||
+        q1 === "أموله";
+
+    const answer2 =
+        q2 === "يوسف" ||
+        q2 === "يوسفي";
+
+    const answer3 =
+        q3 === "12" ||
+        q3 === "ديسمبر";
+
+    if (answer1 && answer2 && answer3) {
+        document.getElementById("video").style.display = "block";
+        document.getElementById("error").innerText = "";
+    } else {
+        document.getElementById("error").innerText =
+        "في إجابة أو أكثر مو صحيحة 😏";
+    }
+}
+</script>
+
+</body>
+</html>
